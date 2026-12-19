@@ -2,7 +2,8 @@
 <!doctype html>
 <html lang="ml">
 <head>
-<meta charset="utf-8">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#000000"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>കേരള 3D ഓപ്പൺ വേൾഡ് · 3-നില ലുലു മാൾ · GT 650 · ഓട്ടോ · ജോബ്സ്</title>
 <style>
@@ -2320,7 +2321,13 @@ window.onload = function () {
   }
   requestAnimationFrame(loop);
 };
-</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script></script>
 </body>
 </html>
 ```
